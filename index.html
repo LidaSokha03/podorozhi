@@ -136,7 +136,7 @@ h2{font-size:clamp(26px,3vw,36px);margin-bottom:6px}
 <script type="application/json" id="state">null</script>
 <script id="app">{
 const KEY='lz-trips-v2';
-const SB_URL='',SB_KEY='';
+const SB_URL='https://umbggbghuewkopvddxcp.supabase.co',SB_KEY='sb_publishable_RTAvVgoWFJViea_F-uF5jw_paCCkDTK';
 let synced=null,syncT=null,pendingRender=false,dbOk=false;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -287,7 +287,7 @@ function summary(t){const L=[t.from+' → '+t.to+', '+fd(t.start)+' – '+fd(t.e
 days(t).forEach((k,i)=>{L.push('День '+(i+1)+', '+fd(k,{day:'numeric',month:'long',weekday:'long'}));(t.plan[k]||[]).slice().sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')).forEach(x=>L.push('  '+(x.time||'')+' '+x.text))});
 L.push('','Речі:');['L','Z','B'].forEach(w=>{const it=t.pack.filter(p=>p.who===w);if(it.length)L.push('  '+P[w]+': '+it.map(p=>p.text).join(', '))});
 if(t.ideas.length)L.push('','Ідеї: '+t.ideas.map(i=>i.text).join('; '));if(t.notes)L.push('','Нотатки:',t.notes);return L.join('\n')}
-const H=()=>({apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'});
+const H=()=>({apikey:SB_KEY,'Content-Type':'application/json'});
 const api=(q,o)=>fetch(SB_URL+'/rest/v1/trips'+q,Object.assign({headers:H()},o)).then(r=>{if(!r.ok)throw new Error(r.status);return r.status===204?null:r.text().then(t=>t?JSON.parse(t):null)});
 const dirty=()=>!synced||S.trips.some(t=>synced[t.id]!==JSON.stringify(t))||Object.keys(synced).some(id=>!S.trips.find(t=>t.id===id));
 async function push(){if(!synced)return;try{
